@@ -85,12 +85,24 @@ namespace WebApplication7.Controllers
                 return StatusCode(501);
             }
         }
-        [HttpGet("{id}")]
-        public async Task<ActionResult> VisitingPersonalEmail()
+        [HttpGet("{ID}")]
+        public async Task<ActionResult> VisitingPersonalEmail(int ID)
         {
-            var command = new VisitingID {};
-            var result = await mediator.SendAsync(command);
-            return Ok(result);
+            var command = new VisitingID {ID = ID};
+            await mediator.SendAsync(command);
+            return Ok();
         }
+        [HttpGet("personal/{email}")]
+        public async Task<ActionResult<List<GroupApplicationContact>>> GetPersonalApplicationsByEmail(string email)
+        {
+            if (string.IsNullOrEmpty(email))
+                return BadRequest("Email не может быть пустым");
+
+                var query = new GetByEmail { Email = email };
+                var result = await _mediator.Send(query);
+                return Ok(result);
+            
+        }
+
     }
 }

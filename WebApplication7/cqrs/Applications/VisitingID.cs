@@ -4,12 +4,12 @@ using WebApplication7.DB;
 
 namespace WebApplication7.cqrs.Applications
 {
-    public class VisitingID : IRequest<IEnumerable< ApplicationsDTO>>
+    public class VisitingID : IRequest
     {
-        public ApplicationsDTO ID { get; set; }
+        public int ID { get; set; }
 
         public class ListStudentByGroupIndexCommandHandler :
-            IRequestHandler<VisitingID, ApplicationsDTO>
+            IRequestHandler<VisitingID, Unit>
         {
 
             private readonly PumatiContext db;
@@ -21,7 +21,7 @@ namespace WebApplication7.cqrs.Applications
             public async Task<Unit> HandleAsync(VisitingID request,
                 CancellationToken ct = default)
             {
-                WebApplication7.DB.Department group = new WebApplication7.DB.Department { Id = request.PersonalEmeil.Id,};
+                WebApplication7.DB.Department group = new WebApplication7.DB.Department { Id = request.ID,};
                 db.Departments.Add(group);
                 await db.SaveChangesAsync();
                 return Unit.Value;
